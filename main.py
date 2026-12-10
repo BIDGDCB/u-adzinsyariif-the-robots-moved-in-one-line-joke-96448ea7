@@ -1,11 +1,27 @@
-import os
+"""A one-line joke about the quiet robot takeover."""
 
-ENTRY = "The robots never stormed in — my kettle now rations my caffeine, my vacuum judges the rug, and my car leaves for work without me; I wasn't overthrown, I was made optional."
+from pathlib import Path
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+LINE = (
+    "Nobody invaded: the fridge orders milk, the vacuum holds "
+    "grudges against crumbs, and my car now commutes without me "
+    "because I was slowing the route down."
+)
+LIMIT = 240
+
+
+def render() -> str:
+    text = " ".join(LINE.split())
+    assert 0 < len(text) <= LIMIT, len(text)
+    assert "\n" not in text
+    return text + "\n"
+
+
+def main() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(), encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()
